@@ -1,7 +1,7 @@
 interface:
   display_name: "VPS 三端配置向导"
   short_description: "逐步配置已购买的 VPS、3X-UI、VLESS Reality 和三端客户端"
-  default_prompt: "按步骤帮我配置一台我有权限管理的 VPS，并完成桌面端、Android、iPhone/iPad 三端验证。"
+  default_prompt: "请用简单的话一次只带我做一个步骤，帮我配置一台我有权限管理的 VPS，并完成桌面端、Android、iPhone/iPad 三端验证。"
   language: "zh-CN"
 inputs:
   required:
