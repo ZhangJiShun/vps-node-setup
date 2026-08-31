@@ -103,8 +103,8 @@ Windows PowerShell 运行：
 # 查看 SSH 是否存在
 ssh -V
 
-# 测试工具是否能使用（这里仍是示例地址和端口）
-Test-NetConnection 203.0.113.10 -Port 2222
+# 检查端口测试命令是否存在；这里不连接任何 VPS
+Get-Command Test-NetConnection
 ```
 
 **Skill 做什么**：确认 `ssh` 和端口测试工具能被调用。
