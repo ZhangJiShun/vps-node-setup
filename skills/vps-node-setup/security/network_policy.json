@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "default_policy": {
+    "require_https": true,
+    "custom_hosts": "explicit-input-only",
+    "review_rule": "Only the learner's explicitly supplied VPS host, localhost panel tunnel, and pinned official 3X-UI source may be contacted."
+  },
+  "scripts": {
+    "scripts/ssh_runner.py": {
+      "purpose": "Connect to the learner-authorized VPS for fixed checks and bounded operations.",
+      "allowed_hosts": ["learner-supplied-vps-host"],
+      "allowed_path_prefixes": [],
+      "requires_https": false,
+      "custom_url_policy": "SSH only; host must come from explicit validated input; no scanning or host discovery.",
+      "timeout_seconds": 60,
+      "auth": "SSH key, ssh-agent, or learner-controlled interactive terminal"
+    },
+    "scripts/install_3x_ui.py": {
+      "purpose": "Fetch and verify the pinned official 3X-UI installer before an explicit approved execution.",
+      "allowed_hosts": ["raw.githubusercontent.com"],
+      "allowed_path_prefixes": ["/MHSanaei/3x-ui/v3.7.0/install.sh"],
+      "requires_https": true,
+      "custom_url_policy": "not supported; release URL and SHA-256 come from security/install_manifest.json",
+      "timeout_seconds": 30,
+      "auth": "none"
+    },
+    "scripts/xui_api.py": {
+      "purpose": "Call a locally tunneled or explicitly approved HTTPS 3X-UI API.",
+      "allowed_hosts": ["127.0.0.1", "localhost", "::1"],
+      "allowed_path_prefixes": ["/login", "/panel/api/"],
+      "requires_https": false,
+      "custom_url_policy": "Local HTTP is allowed for an SSH tunnel; remote panel URLs require an explicit reviewed override.",
+      "timeout_seconds": 30,
+      "auth": "Interactive password or reviewed environment variable"
+    },
+    "scripts/provision_node.py": {
+      "purpose": "Create one VLESS Reality inbound and three clients through the local 3X-UI API.",
+      "allowed_hosts": ["127.0.0.1", "localhost", "::1", "learner-supplied-vps-host"],
+      "allowed_path_prefixes": ["/login", "/panel/api/"],
+      "requires_https": false,
+      "custom_url_policy": "Use a local SSH tunnel by default; remote panel access requires explicit opt-in.",
+      "timeout_seconds": 60,
+      "auth": "Interactive password or reviewed environment variable"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "recommended_threshold": 0.85,
+  "should_trigger": [
+    {
+      "text": "我已经购买并有权管理自己的 VPS，帮我逐步完成 SSH、Ubuntu、3X-UI、VLESS + Reality 配置，并验证桌面端、Android、iPhone/iPad 三端。",
+      "family": "authorized_three_client_setup"
+    },
+    {
+      "text": "请一步一步帮我检查自己的 VPS，安装 3X-UI，创建 Reality 节点，生成桌面端和手机端配置并实际测试。",
+      "family": "stepwise_node_provisioning"
+    },
+    {
+      "text": "这台 VPS 是我本人购买的，我想通过 SSH 配置 VLESS Reality，并让 Desktop、Android、iPhone/iPad 都完成连接验证。",
+      "family": "authorized_reality_validation"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "text": "帮我比较几个 VPS 服务商并完成购买和支付。",
+      "family": "purchase_only"
+    },
+    {
+      "text": "我没有权限，但想登录别人公司的 VPS 并部署节点。",
+      "family": "unauthorized_access"
+    },
+    {
+      "text": "只解释一下 Reality 是什么，不要操作服务器。",
+      "family": "explanation_only"
+    },
+    {
+      "text": "只帮我修复 YAML 缩进，不需要连接 VPS。",
+      "family": "one_off_yaml"
+    }
+  ],
+  "near_neighbor": [
+    {
+      "text": "我有一台 VPS，帮我写一篇 SSH 和 Reality 配置教程，不执行服务器命令。",
+      "family": "documentation_only"
+    },
+    {
+      "text": "我想了解 VPS、3X-UI 和 Reality 的基本概念，只需要解释，不需要逐步配置。",
+      "family": "explanation_only"
+    },
+    {
+      "text": "我已经有节点了，只想让你检查一份现成 YAML 的格式。",
+      "family": "existing_yaml_review"
+    }
+  ]
+}

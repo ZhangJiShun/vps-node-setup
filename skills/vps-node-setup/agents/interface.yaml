@@ -1,0 +1,62 @@
+interface:
+  display_name: "VPS 三端配置向导"
+  short_description: "逐步配置已购买的 VPS、3X-UI、VLESS Reality 和三端客户端"
+  default_prompt: "按步骤帮我配置一台我有权限管理的 VPS，并完成桌面端、Android、iPhone/iPad 三端验证。"
+  language: "zh-CN"
+inputs:
+  required:
+    - name: "vps_host"
+      type: "hostname-or-ip"
+      secret: false
+      source_hint: "服务商控制台的实例详情/网络信息"
+    - name: "ssh_port"
+      type: "integer"
+      range: "1-65535"
+      secret: false
+      source_hint: "服务商控制台的 SSH/访问设置"
+    - name: "ssh_user"
+      type: "username"
+      secret: false
+      source_hint: "系统镜像说明或首次登录说明"
+    - name: "auth_ref"
+      type: "local-key-path-or-interactive-password"
+      secret: true
+      source_hint: "私钥路径来自本机；密码只在本地终端输入"
+  optional:
+    - "node_port"
+    - "reality_target"
+    - "reality_sni"
+    - "provider_firewall_status"
+    - "panel_port"
+outputs:
+  per_step:
+    fields: ["step_id", "status", "redacted_result", "next_step", "manual_action", "artifact_paths"]
+  final:
+    required: ["server_status", "three_client_status", "artifact_paths", "unresolved_items"]
+    forbidden: ["password", "private_key", "panel_password", "raw_uuid", "full_node_link", "subscription_url"]
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "claude"
+    - "generic"
+    - "agent-skills-compatible"
+    - "vscode"
+  activation:
+    mode: "manual-or-triggered"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "bash"
+    capabilities: ["terminal", "ssh", "network", "local-file-write", "interactive-secret-input"]
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+    secret_policy: "never-in-chat-or-logs"
+  degradation:
+    openai: "use-terminal-when-available-otherwise-manual-checkpoint"
+    claude: "neutral-source-plus-adapter"
+    generic: "neutral-source-with-capability-gates"
+    agent-skills-compatible: "canonical-source"
+    vscode: "agent-skills-source-with-vscode-notes"

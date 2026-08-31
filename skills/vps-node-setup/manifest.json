@@ -1,0 +1,27 @@
+{
+  "name": "vps-node-setup",
+  "version": "0.1.0",
+  "owner": "Jason / AI陪跑训练营",
+  "updated_at": "2026-08-31",
+  "status": "experimental",
+  "maturity_tier": "governed",
+  "lifecycle_stage": "governed",
+  "context_budget_tier": "governed",
+  "review_cadence": "monthly",
+  "skill_archetype": "governed",
+  "target_platforms": [
+    "openai",
+    "claude",
+    "generic",
+    "agent-skills-compatible",
+    "vscode"
+  ],
+  "factory_components": [
+    "references",
+    "scripts",
+    "assets",
+    "security",
+    "evals",
+    "tests"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "status": "draft-pending-human-review",
+  "reviewed_at": "2026-08-31",
+  "capabilities": {
+    "network": {
+      "decision": "pending",
+      "reviewer": "",
+      "scope": "Only the hosts and paths declared in security/network_policy.json; the learner must explicitly identify the authorized VPS.",
+      "reason": "The Skill needs SSH, a pinned official installer source, and a local or explicitly approved 3X-UI API endpoint.",
+      "expires_at": "",
+      "evidence": ["security/network_policy.json", "security/install_manifest.json"],
+      "target_enforcement": {
+        "openai": "metadata contract; runtime capability must be confirmed by the operator",
+        "claude": "metadata contract; runtime capability must be confirmed by the operator",
+        "generic": "metadata contract; runtime capability must be confirmed by the operator",
+        "vscode": "metadata contract plus workspace-trust review"
+      }
+    },
+    "file_write": {
+      "decision": "pending",
+      "reviewer": "",
+      "scope": "Only the learner-selected local output directory and the Skill's non-secret run-state directory; never course files or provider credentials.",
+      "reason": "The Skill must create three local YAML profiles and resumable non-secret state.",
+      "expires_at": "",
+      "evidence": ["references/security-and-runtime.md", "scripts/profile_builder.py"],
+      "target_enforcement": {
+        "openai": "metadata contract; runtime capability must be confirmed by the operator",
+        "claude": "metadata contract; runtime capability must be confirmed by the operator",
+        "generic": "metadata contract; runtime capability must be confirmed by the operator",
+        "vscode": "metadata contract plus workspace-trust review"
+      }
+    },
+    "subprocess": {
+      "decision": "pending",
+      "reviewer": "",
+      "scope": "Only fixed local checks, SSH argument-array calls, and explicitly approved pinned installer execution.",
+      "reason": "Remote configuration requires SSH, while local validation and profile generation are deterministic.",
+      "expires_at": "",
+      "evidence": ["scripts/ssh_runner.py", "scripts/install_3x_ui.py"],
+      "target_enforcement": {
+        "openai": "metadata contract; runtime capability must be confirmed by the operator",
+        "claude": "metadata contract; runtime capability must be confirmed by the operator",
+        "generic": "metadata contract; runtime capability must be confirmed by the operator",
+        "vscode": "metadata contract plus workspace-trust review"
+      }
+    },
+    "interactive": {
+      "decision": "pending",
+      "reviewer": "",
+      "scope": "Only local secret prompts and learner-controlled terminal checkpoints; no chat collection.",
+      "reason": "Password-only SSH bootstrap and 3X-UI credentials must remain outside the conversation.",
+      "expires_at": "",
+      "evidence": ["references/input-sources.md", "references/security-and-runtime.md"],
+      "target_enforcement": {
+        "openai": "metadata contract; runtime capability must be confirmed by the operator",
+        "claude": "metadata contract; runtime capability must be confirmed by the operator",
+        "generic": "metadata contract; runtime capability must be confirmed by the operator",
+        "vscode": "metadata contract plus workspace-trust review"
+      }
+    }
+  }
+}

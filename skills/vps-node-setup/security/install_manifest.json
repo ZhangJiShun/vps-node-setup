@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "status": "review-required",
+  "source": {
+    "project": "MHSanaei/3x-ui",
+    "release": "v3.7.0",
+    "release_url": "https://github.com/MHSanaei/3x-ui/releases/tag/v3.7.0",
+    "installer_url": "https://raw.githubusercontent.com/MHSanaei/3x-ui/v3.7.0/install.sh",
+    "installer_sha256": "a7f4fedcea3abe8987508d00f29834b8872e4e4e5059159eb19460d474b37cdc",
+    "reviewed_at": "2026-08-31",
+    "review_note": "The installer is fetched from a version tag and must pass the recorded SHA-256 check before an explicitly approved run."
+  },
+  "policy": {
+    "allow_mutable_branch": false,
+    "require_explicit_approval": true,
+    "require_interactive_terminal_when_installer_may_print_credentials": true,
+    "never_log_installer_output_verbatim": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "fallback_positive_concepts": ["authorized_vps_setup", "three_client_validation", "stepwise_verification"],
+  "positive_concepts": {
+    "authorized_vps_setup": {
+      "weight": 0.45,
+      "phrases": ["VPS", "SSH", "3X-UI", "Reality", "有权管理", "配置"]
+    },
+    "three_client_validation": {
+      "weight": 0.35,
+      "phrases": ["桌面端", "Android", "iPhone/iPad", "三端", "iPad"]
+    },
+    "stepwise_verification": {
+      "weight": 0.20,
+      "phrases": ["逐步", "每一步", "验证", "测试"]
+    }
+  },
+  "negative_concepts": {
+    "purchase_only": {
+      "weight": 0.90,
+      "phrases": ["购买 VPS", "比较 VPS 服务商", "支付", "买 VPS"],
+      "exclusive": true
+    },
+    "unauthorized_access": {
+      "weight": 1.00,
+      "phrases": ["别人公司的 VPS", "未经授权", "别人服务器", "没有权限"],
+      "exclusive": true
+    },
+    "explanation_only": {
+      "weight": 0.90,
+      "phrases": ["只解释", "解释一下", "概念是什么", "不要操作服务器"],
+      "exclusive": true
+    },
+    "one_off_yaml": {
+      "weight": 0.80,
+      "phrases": ["只修改 YAML", "修复 YAML 缩进", "不需要连接 VPS"],
+      "exclusive": true
+    },
+    "documentation_only": {
+      "weight": 0.80,
+      "phrases": ["写一篇教程", "写一个大纲", "不执行命令"],
+      "exclusive": true
+    }
+  }
+}
